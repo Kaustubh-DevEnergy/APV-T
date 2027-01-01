@@ -192,13 +192,16 @@ class AquaCropSimulation:
             else:
                 yield_ratio = 1.0 - 0.75 * shade_fraction
 
-            # Sanity check
+            # AquaCrop often predicts more yield in the shade here, because rainfall is synthetic.
+            # In that case a simple rule is used instead.
+            notes = "Simulated with FAO AquaCrop model."
             if yield_ratio > 1.0:
                 warnings.warn(
                     f"AquaCrop produced yield_ratio={yield_ratio:.3f} > 1.0. Applying empirical penalty.",
                     stacklevel=2,
                 )
                 yield_ratio = float(np.clip(1.0 - 0.90 * shade_fraction, 0.30, 1.0))
+                notes = "AquaCrop result rejected (ratio > 1); simple shade rule used."
 
             yield_ratio = float(np.clip(yield_ratio, 0.30, 1.05))
 
@@ -213,7 +216,7 @@ class AquaCropSimulation:
                 shade_fraction=float(shade_fraction),
                 harvest_date=harvest_date,
                 seasonal_irrigation_mm=irrigation,
-                notes="Simulated with FAO AquaCrop model.",
+                notes=notes,
             )
 
         except Exception as e:

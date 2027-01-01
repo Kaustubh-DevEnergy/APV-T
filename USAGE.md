@@ -9,12 +9,11 @@ python src/main.py
 This runs everything in order:
 1. Loads weather data for Ingolstadt
 2. Runs the base APV-T simulation
-3. Performs 55-parametric sensitivity study
+3. Performs sensitivity study (55 runs)
 4. Generates design window summary
-5. Creates publication figures
-6. Runs literature validation
-7. Runs multi-site comparison (Germany, Belgium, Sweden)
-8. Computes economics (LCOE, NPV)
+5. Creates figures
+6. Compares three sites (Germany, Belgium, Sweden)
+7. Computes economics (LCOE, NPV)
 
 Output goes to `results/`.
 
@@ -106,7 +105,7 @@ print(results[["row_spacing", "LER", "annual_thermal_yield_bifacial_kWh_per_m2"]
 |------|----------|
 | `results/simulation_east_facing/hourly_results.csv` | Hourly time series |
 | `results/simulation_east_facing/kpis.json` | Summary KPIs |
-| `results/figures/*.png` | Publication plots (300 DPI) |
+| `results/figures/*.png` | Figures (300 DPI) |
 | `results/parametric_study/*.csv` | Sweep results |
-| `results/validation/*.csv` | Validation tables |
+| `results/multisite/` | Site comparison |
 | `results/design_window.json` | Optimal design ranges |

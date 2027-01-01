@@ -40,10 +40,10 @@ INGOLSTADT = SiteConfig(
 )
 
 SWEDEN = SiteConfig(
-    name="Sweden (Vidsel)",
+    name="Stockholm, Sweden",
     latitude=59.33,
     longitude=18.07,
-    altitude=163,
+    altitude=28,
     timezone="Europe/Stockholm",
     tmy_file=Path("data/tmy_sweden.csv"),
 )
@@ -133,7 +133,7 @@ class APVConfig:
     surface_tilt : float
         Tilt from horizontal [deg]. 90=vertical.
     array_mode : str
-        'infinite_array' or 'isolated_row'.
+        Only 'infinite_array' is supported.
     albedo : float
         Ground reflectivity [0–1]. Default 0.25.
     rear_optical_factor : float
@@ -144,6 +144,9 @@ class APVConfig:
         PAR reduction fraction (shade level). Default 0.22.
     reference_surface_azimuth : float
         Reference monofacial azimuth for LER. Default 180 (South).
+    reference_gcr : float
+        Collector area per land area of the conventional ground-mounted reference
+        field, used for LER. Default 0.45 is an assumption.
     """
     surface_azimuth: float = 90.0
     surface_tilt: float = 90.0
@@ -153,6 +156,7 @@ class APVConfig:
     iam_b0: float = 0.10
     par_reduction: float = 0.22
     reference_surface_azimuth: float = 180.0
+    reference_gcr: float = 0.45
 
 
 # ============================================================================= #
@@ -179,6 +183,8 @@ class ThermalOperatingConfig:
 class CropConfig:
     """Crop parameters for agrivoltaic yield estimation."""
     crop_type: str = "strawberry"
+    # AquaCrop has no strawberry, so its barley response to shade is applied to reference_yield
+    aquacrop_proxy: str = "Barley"
     reference_yield: float = 6.0  # Open-field baseline [t/ha]
     light_sensitivity: float = 1.0
     growing_season_start: str = "2018-05-01"

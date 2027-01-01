@@ -18,7 +18,7 @@ https://re.jrc.ec.europa.eu/api/v5_2/tmy?lat=51.05&lon=3.72&outputformat=csv
 ```
 Save as: `data/tmy_belgium.csv`
 
-### Vidsel, Sweden
+### Stockholm, Sweden
 ```
 https://re.jrc.ec.europa.eu/api/v5_2/tmy?lat=59.33&lon=18.07&outputformat=csv
 ```

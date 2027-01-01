@@ -446,7 +446,10 @@ def plot_LER_breakdown(
         reference_thermal = float(data["reference_thermal_yield_kWh_per_m2"])
 
         crop_ratios.append(crop_yield / float(reference_yield))
-        energy_ratios.append(thermal_yield / reference_thermal if reference_thermal > 0 else np.nan)
+        if "energy_ratio" in data:
+            energy_ratios.append(float(data["energy_ratio"]))
+        else:
+            energy_ratios.append(thermal_yield / reference_thermal if reference_thermal > 0 else np.nan)
 
     x = np.arange(len(labels))
     fig, ax = plt.subplots(figsize=(10, 6), constrained_layout=True)

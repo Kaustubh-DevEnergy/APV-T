@@ -11,7 +11,7 @@
 
 ```bash
 git clone https://github.com/Kaustubh-DevEnergy/APV-T
-cd apvt_project
+cd APV-T
 ```
 
 Or extract the ZIP and open the folder.
@@ -43,17 +43,17 @@ pip install -r requirements.txt
 ## Step 4: Verify
 
 ```bash
-python src/test_complete.py
+pip install pytest
+pytest tests
 ```
 
-Expected: all checks pass with ✅.
+These checks need no weather data. After downloading the weather files, `python src/test_complete.py` runs the whole model once.
 
 ## Troubleshooting
 
 | Problem | Fix |
 |---------|-----|
 | `AquaCrop` import fails | Empirical crop model is used automatically — no action needed |
-| `bifacial_radiance` missing | Ray-tracing validation is skipped; view-factor model still works |
 | TMY file not found | Download from PVGIS (see FIRST_RUN.md) and place in `data/` |
 | Memory errors on low-spec | Reduce `n_ground_segments` in `config.py` to 50 |
 
@@ -65,4 +65,4 @@ Expected: all checks pass with ✅.
 | pvlib | Solar position, irradiance transposition |
 | matplotlib, seaborn | Plotting |
 | aquacrop | Crop model (optional fallback included) |
-| bifacial-radiance | 3D ray-tracing (optional) |
+| pytest | Tests (`pip install pytest`) |

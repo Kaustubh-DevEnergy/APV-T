@@ -1,5 +1,5 @@
 """
-Master simulation orchestrator for APV-T systems.
+Simulation pipeline for APV-T systems.
 
 Combines bifacial irradiance model + ISO 9806 thermal model
 + AquaCrop crop shading + Land Equivalent Ratio (LER).
@@ -96,6 +96,8 @@ class SimulationResult:
             "reference_thermal_yield_kWh_per_m2": self.reference_thermal_yield_kWh_per_m2,
             "estimated_crop_yield_t_per_ha": self.estimated_crop_yield,
             "LER": self.LER,
+            "energy_ratio": float(self.config.get("energy_ratio", float("nan"))),
+            "crop_ratio": float(self.config.get("crop_ratio", float("nan"))),
         }
         flat.update({f"irr_{k}": v for k, v in self.irradiance_kpis.items()})
         flat.update({f"thermal_{k}": v for k, v in self.thermal_kpis.items()})
@@ -255,7 +257,8 @@ class APVTSimulation:
         GCR = self.collector_config.module_height / self.collector_config.row_spacing
         par_reduction = float(np.clip(GCR * 0.35, 0.05, 0.70))
 
-        crop_sim = AquaCropSimulation(crop_name="Barley", planting_date="05/01")
+        crop_sim = AquaCropSimulation(
+            crop_name=self.crop_config.aquacrop_proxy, planting_date="05/01")
         crop_res = crop_sim.simulate(
             weather_df=weather_df,
             shade_fraction=par_reduction,
@@ -269,7 +272,10 @@ class APVTSimulation:
         thermal_yield_bifacial = thermal_kpis["annual_yield_bifacial_kWh_per_m2"]
 
         if reference_yield_kWh_m2 > 0:
-            energy_ratio = thermal_yield_bifacial / reference_yield_kWh_m2
+            # LER compares output per land area, so each yield is multiplied by
+            # its collector area per land area
+            energy_ratio = (thermal_yield_bifacial * GCR) / (
+                reference_yield_kWh_m2 * self.apv_config.reference_gcr)
         else:
             energy_ratio = float("nan")
         LER = crop_ratio + energy_ratio
@@ -295,6 +301,8 @@ class APVTSimulation:
             "thermal_config": vars(self.thermal_config) if hasattr(self.thermal_config, "__dict__") else str(self.thermal_config),
             "crop_config": vars(self.crop_config) if hasattr(self.crop_config, "__dict__") else str(self.crop_config),
             "GCR": GCR,
+            "energy_ratio": energy_ratio,
+            "crop_ratio": crop_ratio,
             "par_reduction": par_reduction,
             "estimated_crop_yield_t_per_ha": crop_yield,
             "reference_yield": self.crop_config.reference_yield,

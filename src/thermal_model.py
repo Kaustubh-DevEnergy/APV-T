@@ -5,7 +5,8 @@ for bifacial Insulating Glass Flat-Plate Collector (IGFPC).
 Efficiency equation:
     eta = eta_0 - a1*(Tm - Ta)/G - a2*(Tm - Ta)^2/G
 
-Coefficients from Summ et al. (2025), Applied Thermal Engineering.
+Default coefficients describe an insulating glass flat-plate collector (see CREDITS.md).
+The incidence angle modifier is available but not applied in simulate().
 """
 
 from __future__ import annotations

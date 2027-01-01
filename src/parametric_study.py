@@ -122,7 +122,8 @@ class ParametricAnalysis:
                 collector_config=modified_collector,
                 thermal_config=modified_thermal,
                 crop_config=self.base_crop_config,
-                monthly_albedo=self.monthly_albedo,
+                # The monthly values would override the albedo being tested
+                monthly_albedo=None if param_name == "albedo" else self.monthly_albedo,
             )
             result = sim.run(self.weather_df)
             kpis = result.to_dict()
@@ -167,7 +168,7 @@ class ParametricAnalysis:
                     collector_config=mod_collector,
                     thermal_config=self.base_thermal_config,
                     crop_config=self.base_crop_config,
-                    monthly_albedo=self.monthly_albedo,
+                    monthly_albedo=None if "albedo" in (param1, param2) else self.monthly_albedo,
                 )
                 result = sim.run(self.weather_df)
                 kpis = result.to_dict()

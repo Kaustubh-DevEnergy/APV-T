@@ -17,16 +17,12 @@ Grant ID: 03EN6041A (CETPartnership / InES)
 
 ## Key References
 
-- Summ, C. et al. (2025). "Bifacial IGFPC characterization." Applied Thermal Engineering.
-- Steduto, P. et al. (2009). "AquaCrop — FAO Crop Model." Agronomy Journal, 101(3), 426–437.
-- Llamoza-Carrasco, D. et al. (2021). Vertical bifacial PV modeling.
-- Fuertes, J.G. et al. (2023). Bifacial PV performance under vertical mounting.
-- Khan, A. et al. (2017). Vertical bifacial PV — high albedo performance.
-- Marrou, H. et al. (2013). Agrivoltaic shading effects on crop yield.
-- S. Ma Lu et al. (2024). Vertical APV on barley in Sweden. Data in Brief, 57, 110990.
-- Dufo-López, R. & Bernal-Agustín, J.L. (2019). Solar thermal cost data.
-- Ernst, M. et al. (2024). Bifacial irradiance modeling for vertical APV.
-- Ledesma, J.R. et al. (2020). Vertical mounting bifacial PV characterization.
+- Summ, T. et al. (2025). Towards maximum cost-effectiveness: multi-objective design optimisation of insulating glass flat-plate collectors. Applied Thermal Engineering, 258. https://doi.org/10.1016/j.applthermaleng.2024.124594
+- Feuchter, F. et al. (2026). The Potential of Agri-Solar Thermal Systems for Dual Land use Combining Agriculture and Large-Scale Solar Heat Generation. ISEC Proceedings, 2. https://doi.org/10.52825/isec.v2i.3375
+- Ernst, M. et al. (2024). Modelling bifacial irradiance: step-by-step comparison and validation of view factor and ray tracing models. Applied Energy, 369, 123574. https://doi.org/10.1016/j.apenergy.2024.123574
+- Khan, M. R. et al. (2017). Vertical bifacial solar farms: physics, design, and global optimization. https://arxiv.org/abs/1704.08630
+- Ma Lu, S. et al. (2024). Data on the effects of a vertical agrivoltaic system on crop yield and nutrient content of barley in Sweden. Data in Brief, 57, 110990. https://doi.org/10.1016/j.dib.2024.110990
+- Steduto, P. et al. (2009). AquaCrop: the FAO crop model to simulate yield response to water. Agronomy Journal, 101(3), 426-437.
 
 ## Institution
 

@@ -5,7 +5,7 @@ Levelized Cost of Energy (LCOE) and Net Present Value (NPV)
 over the project lifetime, accounting for capital costs,
 operating costs, degradation, and discounting.
 
-Reference: Dufo-López & Bernal-Agustín (2019), German solar thermal cost data.
+The default costs are assumptions. Replace them with project data.
 """
 
 from dataclasses import dataclass
